@@ -31,7 +31,29 @@ layout: default
     </div>
   </div>
 
-  <section id="oferta">
+  {% if site.posts.size > 0 %}
+  <section id="aktualnosci">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Aktualności</p>
+        <h2>Najnowsze notki</h2>
+      </div>
+      <div class="posts">
+        {% for post in site.posts limit:3 %}
+        <a href="{{ post.url | relative_url }}" class="post-card">
+          <span class="post-date">{{ post.date | date: "%d.%m.%Y" }}</span>
+          <h3>{{ post.title }}</h3>
+          <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 25 }}{% endif %}</p>
+          <span class="more">Czytaj dalej →</span>
+        </a>
+        {% endfor %}
+      </div>
+      <p class="note"><a href="{{ '/aktualnosci/' | relative_url }}">Zobacz wszystkie aktualności →</a></p>
+    </div>
+  </section>
+  {% endif %}
+
+  <section id="oferta" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Oferta</p>
@@ -107,27 +129,6 @@ layout: default
     </div>
   </section>
 
-  {% if site.posts.size > 0 %}
-  <section id="aktualnosci" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Aktualności</p>
-        <h2>Najnowsze notki</h2>
-      </div>
-      <div class="posts">
-        {% for post in site.posts limit:3 %}
-        <a href="{{ post.url | relative_url }}" class="post-card">
-          <span class="post-date">{{ post.date | date: "%d.%m.%Y" }}</span>
-          <h3>{{ post.title }}</h3>
-          <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 25 }}{% endif %}</p>
-          <span class="more">Czytaj dalej →</span>
-        </a>
-        {% endfor %}
-      </div>
-      <p class="note"><a href="{{ '/aktualnosci/' | relative_url }}">Zobacz wszystkie aktualności →</a></p>
-    </div>
-  </section>
-  {% endif %}
 
   <section id="kontakt" style="padding-top:0">
     <div class="wrap">
