@@ -1,5 +1,5 @@
 ---
-title: Wakacje składkowe 2027 – można już składać wnioski
+title: Wakacje składkowe 2027 - można już składać wnioski
 date: 2026-12-11
 description: >-
   Od 1 grudnia możesz złożyć wniosek o wakacje składkowe na 2027 rok. Wniosek
